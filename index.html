@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>code by makin | Websites, Apps & Custom Games</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #1f2a44;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --badge: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 70px 10px 50px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #06101d;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #7dd3fc;
+    }
+
+    section {
+      padding: 50px 0;
+    }
+
+    h2.section-title {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    p.section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      position: relative;
+    }
+
+    .card.featured {
+      border-color: var(--accent);
+    }
+
+    .badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--badge);
+      color: #042f2e;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .card ul li {
+      padding: 6px 0;
+      font-size: 0.95rem;
+      color: #d1d5db;
+    }
+
+    .card ul li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .terms-note {
+      margin-top: 24px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 50px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">code by makin</div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#packages">App Packages</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <h1>Custom Websites, Mobile Apps &amp; Browser Games Built From Scratch</h1>
+      <p>Fast, clean digital builds for businesses, shops, and brands—available as full ownership buyouts or hassle-free monthly rentals.</p>
+      <a href="#contact" class="btn">Start a Project</a>
+    </div>
+
+    <section id="services">
+      <h2 class="section-title">What I Build</h2>
+      <p class="section-sub">Three tailored ways to bring your business online and engage your customers.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Custom Websites</h3>
+          <p>Hand-coded, mobile-friendly websites and bilingual product catalogs built for speed and clarity.</p>
+          <ul>
+            <li>Responsive HTML, CSS &amp; JS builds</li>
+            <li>Bilingual support (Dhivehi &amp; English)</li>
+            <li>Instant cost calculators &amp; order forms</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Mobile &amp; Web Apps</h3>
+          <p>Custom iOS, Android, and web apps for catalogs, bookings, and local business operations.</p>
+          <ul>
+            <li>Available on Apple App Store &amp; Google Play</li>
+            <li>Buyout or monthly rental options</li>
+            <li>Tailored features for your workflow</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Custom Browser Games</h3>
+          <p>Interactive mini-games built to boost customer engagement, giveaways, and website traffic.</p>
+          <ul>
+            <li>Playable directly in mobile &amp; desktop browsers</li>
+            <li>Branded challenges, trivia &amp; promo games</li>
+            <li>No app download required for players</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <h2 class="section-title">App Pricing Packages</h2>
+      <p class="section-sub">Choose full ownership or let me handle the store accounts and monthly updates for you.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Package 1: Full Ownership (Buyout)</h3>
+          <p>Pay once for the build and own your app and store accounts outright.</p>
+          <ul>
+            <li>One-time custom app development fee</li>
+            <li>You own 100% of the code &amp; store listings</li>
+            <li>Store fees paid directly by you ($99/yr Apple + $25 one-time Google Play)</li>
+            <li>Future updates billed per request</li>
+          </ul>
+        </div>
+
+        <div class="card featured">
+          <span class="badge">Hassle-Free</span>
+          <h3>Package 2: Monthly Rental</h3>
+          <p>Low upfront cost with store publishing and monthly updates handled for you.</p>
+          <ul>
+            <li>Affordable flat monthly subscription</li>
+            <li>Store subscriptions &amp; publishing handled by me</li>
+            <li>Monthly updates &amp; tweaks included to your desire</li>
+            <li>Option to buy out full ownership later</li>
+          </ul>
+        </div>
+      </div>
+      <div class="terms-note">
+        <strong>Rental Package Note:</strong> Monthly rentals include agreed monthly content and feature tweaks (up to a set number of revisions per month) with a minimum rental term. Major new modules are quoted separately.
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Featured Builds</h2>
+      <p class="section-sub">Live examples of web apps, catalogs, and browser games.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Custom Furniture Catalog &amp; Estimator</h3>
+          <p>A bilingual (Dhivehi/English) catalog allowing customers to pick furniture categories, wood types, and calculate estimated pricing automatically.</p>
+        </div>
+        <div class="card">
+          <h3>Browser Number-Guessing Game</h3>
+          <p>A Python-to-web game deployed to the browser that tracks the number of guesses taken after every round.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Ready to Build?</h2>
+      <p class="section-sub">Message me with your idea—whether it's a website, a buyout or rental app, or a custom promo game.</p>
+      <div style="text-align: center;">
+        <a href="mailto:YOUR_EMAIL_HERE" class="btn">Get in Touch</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 code by makin &bull; Built from scratch</p>
+      <p style="margin-top: 8px;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">App Support</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
