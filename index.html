@@ -127,6 +127,9 @@
       border-radius: 14px;
       padding: 28px;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .card.featured {
@@ -172,6 +175,19 @@
       content: "✓ ";
       color: var(--accent);
       font-weight: bold;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
     }
 
     .terms-note {
@@ -222,99 +238,15 @@
       <p class="section-sub">Three tailored ways to bring your business online and engage your customers.</p>
       <div class="grid-3">
         <div class="card">
-          <h3>Custom Websites</h3>
-          <p>Hand-coded, mobile-friendly websites and bilingual product catalogs built for speed and clarity.</p>
-          <ul>
-            <li>Responsive HTML, CSS &amp; JS builds</li>
-            <li>Bilingual support (Dhivehi &amp; English)</li>
-            <li>Instant cost calculators &amp; order forms</li>
-          </ul>
+          <div>
+            <h3>Custom Websites</h3>
+            <p>Hand-coded, mobile-friendly websites and bilingual product catalogs built for speed and clarity.</p>
+            <ul>
+              <li>Responsive HTML, CSS &amp; JS builds</li>
+              <li>Bilingual support (Dhivehi &amp; English)</li>
+              <li>Instant cost calculators &amp; order forms</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="card">
-          <h3>Mobile &amp; Web Apps</h3>
-          <p>Custom iOS, Android, and web apps for catalogs, bookings, and local business operations.</p>
-          <ul>
-            <li>Available on Apple App Store &amp; Google Play</li>
-            <li>Buyout or monthly rental options</li>
-            <li>Tailored features for your workflow</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Custom Browser Games</h3>
-          <p>Interactive mini-games built to boost customer engagement, giveaways, and website traffic.</p>
-          <ul>
-            <li>Playable directly in mobile &amp; desktop browsers</li>
-            <li>Branded challenges, trivia &amp; promo games</li>
-            <li>No app download required for players</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="packages">
-      <h2 class="section-title">App Pricing Packages</h2>
-      <p class="section-sub">Choose full ownership or let me handle the store accounts and monthly updates for you.</p>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Package 1: Full Ownership (Buyout)</h3>
-          <p>Pay once for the build and own your app and store accounts outright.</p>
-          <ul>
-            <li>One-time custom app development fee</li>
-            <li>You own 100% of the code &amp; store listings</li>
-            <li>Store fees paid directly by you ($99/yr Apple + $25 one-time Google Play)</li>
-            <li>Future updates billed per request</li>
-          </ul>
-        </div>
-
-        <div class="card featured">
-          <span class="badge">Hassle-Free</span>
-          <h3>Package 2: Monthly Rental</h3>
-          <p>Low upfront cost with store publishing and monthly updates handled for you.</p>
-          <ul>
-            <li>Affordable flat monthly subscription</li>
-            <li>Store subscriptions &amp; publishing handled by me</li>
-            <li>Monthly updates &amp; tweaks included to your desire</li>
-            <li>Option to buy out full ownership later</li>
-          </ul>
-        </div>
-      </div>
-      <div class="terms-note">
-        <strong>Rental Package Note:</strong> Monthly rentals include agreed monthly content and feature tweaks (up to a set number of revisions per month) with a minimum rental term. Major new modules are quoted separately.
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2 class="section-title">Featured Builds</h2>
-      <p class="section-sub">Live examples of web apps, catalogs, and browser games.</p>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Custom Furniture Catalog &amp; Estimator</h3>
-          <p>A bilingual (Dhivehi/English) catalog allowing customers to pick furniture categories, wood types, and calculate estimated pricing automatically.</p>
-        </div>
-        <div class="card">
-          <h3>Browser Number-Guessing Game</h3>
-          <p>A Python-to-web game deployed to the browser that tracks the number of guesses taken after every round.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2 class="section-title">Ready to Build?</h2>
-      <p class="section-sub">Message me with your idea—whether it's a website, a buyout or rental app, or a custom promo game.</p>
-      <div style="text-align: center;">
-        <a href="mailto:YOUR_EMAIL_HERE" class="btn">Get in Touch</a>
-      </div>
-    </section>
-
-    <footer>
-      <p>&copy; 2026 code by makin &bull; Built from scratch</p>
-      <p style="margin-top: 8px;">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="support.html">App Support</a>
-      </p>
-    </footer>
-  </div>
-</body>
-</html>
+        <div class="
