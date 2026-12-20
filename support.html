@@ -6,110 +6,278 @@
   <title>code by makin | Websites, Apps & Custom Games</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #131a2a;
-      --border: #1f2a44;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --bg: #050811;
+      --bg-elevated: rgba(15, 23, 42, 0.72);
+      --border: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.48);
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --badge: #10b981;
+      --accent-2: #818cf8;
+      --emerald: #10b981;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 0 20px;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(129, 140, 248, 0.14), transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
     }
 
     .container {
-      max-width: 1050px;
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 0 22px;
     }
 
+    /* Sticky glass navbar */
     header {
-      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 8, 17, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      gap: 16px;
     }
 
     .logo {
       font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -0.5px;
-      color: var(--accent);
+      font-size: 1.18rem;
+      letter-spacing: -0.4px;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #040914;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
     }
 
     nav a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 20px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
     }
 
     nav a:hover {
       color: var(--text);
     }
 
+    /* Hero */
     .hero {
       text-align: center;
-      padding: 70px 10px 50px;
+      padding: 96px 10px 72px;
+      position: relative;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.1rem);
-      line-height: 1.15;
-      margin-bottom: 16px;
+      font-size: clamp(2.2rem, 5.4vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin: 0 auto 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 640px;
-      margin: 0 auto 28px;
-      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto 34px;
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #06101d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      color: #030712;
       font-weight: 700;
-      padding: 12px 24px;
-      border-radius: 8px;
+      font-size: 0.96rem;
+      padding: 13px 26px;
+      border-radius: 10px;
       text-decoration: none;
-      margin: 6px;
+      border: 1px solid transparent;
+      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
     .btn:hover {
-      background: #7dd3fc;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.38);
+      filter: brightness(1.06);
     }
 
     .btn-outline {
-      background: transparent;
-      color: var(--accent);
-      border: 2px solid var(--accent);
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: none;
     }
 
     .btn-outline:hover {
-      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.14);
     }
 
+    .btn-whatsapp {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      box-shadow: none;
+    }
+
+    .btn-whatsapp:hover {
+      background: rgba(16, 185, 129, 0.24);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.24);
+    }
+
+    /* Metrics / trust strip */
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 20px 0 30px;
+      padding: 24px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .strip-item {
+      text-align: center;
+      padding: 6px;
+    }
+
+    .strip-num {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .strip-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .strip-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
     section {
-      padding: 50px 0;
+      padding: 72px 0;
+    }
+
+    .section-tag {
+      display: block;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
     }
 
     h2.section-title {
-      font-size: 1.8rem;
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 10px;
       text-align: center;
     }
@@ -117,142 +285,268 @@
     p.section-sub {
       text-align: center;
       color: var(--muted);
-      margin-bottom: 36px;
+      max-width: 600px;
+      margin: 0 auto 42px;
+      font-size: 1rem;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 24px;
     }
 
+    /* Cards */
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 30px;
       position: relative;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), 0 0 24px rgba(56, 189, 248, 0.09);
     }
 
     .card.featured {
-      border-color: var(--accent);
+      border-color: var(--border-strong);
+      background: linear-gradient(160deg, rgba(14, 165, 233, 0.12), rgba(15, 23, 42, 0.88));
+    }
+
+    .card-code {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: inline-block;
+      opacity: 0.9;
     }
 
     .badge {
       position: absolute;
       top: -12px;
-      right: 20px;
-      background: var(--badge);
-      color: #042f2e;
-      font-size: 0.75rem;
+      right: 22px;
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #022c22;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 4px 10px;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
       border-radius: 999px;
       text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
     }
 
     .card h3 {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       margin-bottom: 10px;
+      letter-spacing: -0.01em;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       margin-bottom: 16px;
     }
 
     .card ul {
       list-style: none;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .card ul li {
-      padding: 6px 0;
-      font-size: 0.95rem;
-      color: #d1d5db;
+      padding: 7px 0;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .card ul li::before {
-      content: "✓ ";
+      content: "▸";
       color: var(--accent);
       font-weight: bold;
+      line-height: 1.45;
     }
 
     .card-link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       color: var(--accent);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      margin-top: 4px;
     }
 
     .card-link:hover {
       text-decoration: underline;
     }
 
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
     .terms-note {
       margin-top: 24px;
-      background: rgba(56, 189, 248, 0.08);
+      background: rgba(56, 189, 248, 0.06);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 16px 20px;
       font-size: 0.9rem;
       color: var(--muted);
     }
 
+    .terms-note strong {
+      color: var(--text);
+    }
+
+    /* Contact CTA box */
+    .cta-panel {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(14, 116, 144, 0.16));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 52px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
     .contact-info {
-      margin-top: 16px;
+      margin-top: 20px;
+      font-family: var(--mono);
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
     }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 0 50px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 32px 0 46px;
+      margin-top: 24px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     footer a {
       color: var(--accent);
       text-decoration: none;
-      margin: 0 10px;
+      margin: 0 12px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .hero {
+        padding: 64px 6px 48px;
+      }
+
+      .card {
+        padding: 24px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="logo">code by makin</div>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">&lt;/&gt;</span>
+        code by makin
+      </a>
       <nav>
         <a href="#services">Services</a>
-        <a href="#packages">App Packages</a>
+        <a href="#packages">Packages</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
+  <main class="container">
     <div class="hero">
-      <h1>Custom Websites, Mobile Apps &amp; Browser Games Built From Scratch</h1>
-      <p>Fast, clean digital builds for businesses, shops, and brands—available as full ownership buyouts or hassle-free monthly rentals.</p>
-      <a href="#contact" class="btn">Start a Project</a>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Available for New Projects
+      </div>
+      <h1>
+        Custom <span class="gradient-text">Websites, Mobile Apps</span> &amp; Browser Games Built From Scratch
+      </h1>
+      <p>
+        Fast, modern digital builds engineered for businesses, shops, and creators—available as full ownership buyouts or hassle-free monthly rentals.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn">Start a Project</a>
+        <a href="#projects" class="btn btn-outline">View Live Builds</a>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="strip-item">
+        <div class="strip-num">Step 01</div>
+        <div class="strip-label">Plan &amp; Scope</div>
+        <div class="strip-desc">Clear features, layout &amp; pricing upfront</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-num">Step 02</div>
+        <div class="strip-label">Design &amp; Code</div>
+        <div class="strip-desc">Clean, mobile-first custom engineering</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-num">Step 03</div>
+        <div class="strip-label">Launch &amp; Support</div>
+        <div class="strip-desc">Live deployment with ongoing options</div>
+      </div>
     </div>
 
     <section id="services">
+      <span class="section-tag">Capabilities</span>
       <h2 class="section-title">What I Build</h2>
-      <p class="section-sub">Three tailored ways to bring your business online and engage your customers.</p>
+      <p class="section-sub">Three tailored ways to bring your business online and turn visitors into customers.</p>
       <div class="grid-3">
         <div class="card">
+          <span class="card-code">01 / WEB</span>
           <h3>Custom Websites</h3>
-          <p>Hand-coded, mobile-friendly websites and bilingual product catalogs built for speed and clarity.</p>
+          <p>Hand-coded, mobile-friendly websites and bilingual product catalogs engineered for speed and clarity.</p>
           <ul>
             <li>Responsive HTML, CSS &amp; JS builds</li>
             <li>Bilingual support (Dhivehi &amp; English)</li>
@@ -261,8 +555,9 @@
         </div>
 
         <div class="card">
+          <span class="card-code">02 / APPS</span>
           <h3>Mobile &amp; Web Apps</h3>
-          <p>Custom iOS, Android, and web apps for catalogs, bookings, and local business operations.</p>
+          <p>Custom iOS, Android, and web apps built for catalogs, bookings, and local business operations.</p>
           <ul>
             <li>Available on Apple App Store &amp; Google Play</li>
             <li>Buyout or monthly rental options</li>
@@ -271,8 +566,9 @@
         </div>
 
         <div class="card">
+          <span class="card-code">03 / GAMES</span>
           <h3>Custom Browser Games</h3>
-          <p>Interactive mini-games built to boost customer engagement, giveaways, and website traffic.</p>
+          <p>Interactive mini-games designed to boost customer engagement, giveaways, and website traffic.</p>
           <ul>
             <li>Playable directly in mobile &amp; desktop browsers</li>
             <li>Branded challenges, trivia &amp; promo games</li>
@@ -283,11 +579,13 @@
     </section>
 
     <section id="packages">
+      <span class="section-tag">Pricing Models</span>
       <h2 class="section-title">App Pricing Packages</h2>
       <p class="section-sub">Choose full ownership or let me handle the store accounts and monthly updates for you.</p>
       <div class="grid-2">
         <div class="card">
-          <h3>Package 1: Full Ownership (Buyout)</h3>
+          <span class="card-code">OPTION A</span>
+          <h3>Full Ownership (Buyout)</h3>
           <p>Pay once for the build and own your app and store accounts outright.</p>
           <ul>
             <li>One-time custom app development fee</li>
@@ -299,7 +597,8 @@
 
         <div class="card featured">
           <span class="badge">Hassle-Free</span>
-          <h3>Package 2: Monthly Rental</h3>
+          <span class="card-code">OPTION B</span>
+          <h3>Monthly Rental</h3>
           <p>Low upfront cost with store publishing and monthly updates handled for you.</p>
           <ul>
             <li>Affordable flat monthly subscription</li>
@@ -315,15 +614,26 @@
     </section>
 
     <section id="projects">
+      <span class="section-tag">Selected Work</span>
       <h2 class="section-title">Featured Builds</h2>
       <p class="section-sub">Live examples of web apps, catalogs, and browser games.</p>
       <div class="grid-2">
         <div class="card">
+          <div class="tag-row">
+            <span class="tag">Dhivehi / English</span>
+            <span class="tag">Estimator</span>
+            <span class="tag">Web App</span>
+          </div>
           <h3>Custom Furniture Catalog &amp; Estimator</h3>
-          <p>A bilingual (Dhivehi/English) catalog allowing customers to pick furniture categories, wood types, and calculate estimated pricing automatically.</p>
+          <p>A bilingual catalog allowing customers to pick furniture categories, wood types, and calculate estimated pricing automatically.</p>
           <a class="card-link" href="https://codebymakin.github.io/furnituremv/" target="_blank" rel="noopener noreferrer">View Live Site &rarr;</a>
         </div>
+
         <div class="card">
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Browser Game</span>
+          </div>
           <h3>Browser Number-Guessing Game</h3>
           <p>A Python-to-web game deployed to the browser that tracks the number of guesses taken after every round.</p>
         </div>
@@ -331,22 +641,29 @@
     </section>
 
     <section id="contact">
-      <h2 class="section-title">Ready to Build?</h2>
-      <p class="section-sub">Email or message me on WhatsApp with your idea—whether it's a website, a buyout or rental app, or a custom promo game.</p>
-      <div style="text-align: center;">
-        <a href="mailto:codebymakin@gmail.com" class="btn">Email Me</a>
-        <a href="https://wa.me/9607490142?text=Hi%20Makin%2C%20I%27m%20interested%20in%20a%20project!" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Me</a>
+      <div class="cta-panel">
+        <span class="section-tag">Get Started</span>
+        <h2 class="section-title">Ready to Build?</h2>
+        <p class="section-sub" style="margin-bottom: 28px;">
+          Email or message me on WhatsApp with your idea—whether it's a website, a buyout or rental app, or a custom promo game.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:codebymakin@gmail.com" class="btn">Email Me</a>
+          <a href="https://wa.me/9607490142?text=Hi%20Makin%2C%20I%27m%20interested%20in%20a%20project!" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Me</a>
+        </div>
         <p class="contact-info">codebymakin@gmail.com &bull; WhatsApp: +960 7490142</p>
       </div>
     </section>
+  </main>
 
-    <footer>
+  <footer>
+    <div class="container">
       <p>&copy; 2026 code by makin &bull; Built from scratch</p>
       <p style="margin-top: 8px;">
         <a href="privacy.html">Privacy Policy</a>
         <a href="support.html">App Support</a>
       </p>
-    </footer>
-  </div>
+    </div>
+  </footer>
 </body>
 </html>
